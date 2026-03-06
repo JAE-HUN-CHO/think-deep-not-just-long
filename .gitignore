@@ -28,6 +28,9 @@ results/
 !tests/fixtures/*.pt
 
 .DS_Store
+.hypothesis/
+data/
+*.pdf
 *.swp
 *.swo
 

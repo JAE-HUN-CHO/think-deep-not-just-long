@@ -14,7 +14,9 @@ from think_deep.analysis.baselines import (
     avg_log_prob,
     neg_entropy,
     neg_perplexity,
+    reverse_token_count,
     self_certainty,
+    token_count,
 )
 
 # ---------------------------------------------------------------------------
@@ -197,3 +199,52 @@ class TestSelfCertainty:
         dists = np.empty((0, 4))
         result = self_certainty(dists)
         assert result == pytest.approx(0.0)
+
+
+# ---------------------------------------------------------------------------
+# token_count tests
+# ---------------------------------------------------------------------------
+
+
+class TestTokenCount:
+    """Tests for token_count."""
+
+    def test_token_count_basic(self) -> None:
+        """Basic token count."""
+        assert token_count([1, 2, 3, 4, 5]) == 5
+
+    def test_token_count_empty(self) -> None:
+        """Empty list => 0."""
+        assert token_count([]) == 0
+
+    def test_token_count_single(self) -> None:
+        """Single token."""
+        assert token_count([42]) == 1
+
+    def test_token_count_large(self) -> None:
+        """Large token list."""
+        ids = list(range(8192))
+        assert token_count(ids) == 8192
+
+
+# ---------------------------------------------------------------------------
+# reverse_token_count tests
+# ---------------------------------------------------------------------------
+
+
+class TestReverseTokenCount:
+    """Tests for reverse_token_count."""
+
+    def test_reverse_token_count_basic(self) -> None:
+        """Basic reverse token count."""
+        assert reverse_token_count([1, 2, 3, 4, 5]) == -5
+
+    def test_reverse_token_count_empty(self) -> None:
+        """Empty list => 0."""
+        assert reverse_token_count([]) == 0
+
+    def test_reverse_token_count_shorter_is_higher(self) -> None:
+        """Shorter responses have higher (less negative) reverse token count."""
+        short = reverse_token_count([1, 2])
+        long = reverse_token_count([1, 2, 3, 4, 5, 6, 7, 8])
+        assert short > long

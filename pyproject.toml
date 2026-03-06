@@ -24,6 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 mlx = ["mlx>=0.10", "mlx-lm>=0.10"]
 vllm = ["vllm>=0.4"]
+experiment = ["datasets>=2.0"]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=4.0",

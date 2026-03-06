@@ -98,3 +98,32 @@ def self_certainty(token_distributions: np.ndarray) -> float:
     kl_per_token = np.sum(uniform * np.log(uniform / p), axis=1)
 
     return float(np.mean(kl_per_token))
+
+
+def token_count(token_ids: list[int]) -> int:
+    """Token count baseline: simply the number of generated tokens.
+
+    Higher values indicate longer thinking chains.
+
+    Args:
+        token_ids: List of generated token IDs.
+
+    Returns:
+        Number of tokens (length of the list).
+    """
+    return len(token_ids)
+
+
+def reverse_token_count(token_ids: list[int]) -> int:
+    """Reverse token count baseline: negative number of generated tokens.
+
+    Higher (less negative) values indicate shorter thinking chains.
+    Tests the hypothesis that shorter responses are better.
+
+    Args:
+        token_ids: List of generated token IDs.
+
+    Returns:
+        Negative number of tokens.
+    """
+    return -len(token_ids)
